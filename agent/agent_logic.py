@@ -34,7 +34,7 @@ from agent.prompts import (
 )
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "phi3")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:3b")
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "120"))
 API_TIMEOUT = float(os.getenv("API_TIMEOUT", "30"))
