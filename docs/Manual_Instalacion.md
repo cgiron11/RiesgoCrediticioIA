@@ -48,8 +48,9 @@ curl http://localhost:11434/api/tags
 ## 2. Obtener el código
 
 ```bash
-git clone <url-del-repositorio> proyecto-riesgo-crediticio
-cd proyecto-riesgo-crediticio
+git clone https://github.com/cgiron11/RiesgoCrediticioIA.git
+cd RiesgoCrediticioIA
+cp .env.example .env
 ```
 
 ---
