@@ -45,7 +45,7 @@ EJEMPLO_BAJO = (
 
 # Perfil de riesgo medio: numeros intermedios en casi todas las variables.
 EJEMPLO_MEDIO = (
-    "Quiero evaluar mi solicitud. Uso el 34% de mi cupo, debo 1.600 dólares, me cobran "
+    "Quiero evaluar mi solicitud. Uso el 34% de mi cupo, debo 950 dólares, me cobran "
     "una tasa de 16%, me consultaron el crédito 6 veces, pago en promedio 20 días tarde, "
     "mi mezcla de crédito es estándar, pago más del mínimo de mis cuentas, llevo 150 meses "
     "de historial, he tenido 6 pagos atrasados y gano 3.800 dólares al mes netos."
