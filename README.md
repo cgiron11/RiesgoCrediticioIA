@@ -179,7 +179,7 @@ devuelve en `top_factors`:
 
 ## Inicio rápido
 
-1. Clona el repositorio, entra al directorio del proyecto y crea tu archivo de las variables de entorno a partir de la plantilla:
+Clona el repositorio, entra al directorio del proyecto y crea tu archivo de las variables de entorno a partir de la plantilla:
    ```bash
    git clone https://github.com/cgiron11/RiesgoCrediticioIA.git
    cd RiesgoCrediticioIA
