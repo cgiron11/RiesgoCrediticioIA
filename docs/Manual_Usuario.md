@@ -17,10 +17,9 @@ Guía para usar el **Agente de Evaluación de Riesgo Crediticio** sin tocar cód
 ## 2. Flujo de trabajo (4 pasos)
 
 ```
-  1. Escribes la solicitud        3. Botón "Evaluar solicitud"
-  2. (opcional) eliges ejemplo  ─────────────────────────────►
-                                                              │
-  ◄────────────────────────────────────────────────────────────┘
+  1. Escribes la solicitud       
+  2. (opcional) eliges ejemplo  
+  3. Botón "Evaluar solicitud"
   4. Lees: Decisión · Justificación · JSON · Respuesta API
 ```
 
@@ -44,23 +43,23 @@ te lo indica y no hace la predicción.
 
 | # | Variable (inglés) | Qué es | Tipo | Ejemplo de frase |
 |---|---|---|---|---|
-| 1 | `Credit_Utilization_Ratio` | % del cupo usado | numérico 20.1–48.3 | *"uso el 35% de mi cupo"* |
-| 2 | `Outstanding_Debt` | Deuda total en USD | numérico 0.2–4014 | *"debo 2.500 dólares"* |
-| 3 | `Interest_Rate` | Tasa de interés anual | numérico 1–34 | *"me cobran una tasa del 28%"* |
-| 4 | `Num_Credit_Inquiries` | Consultas al crédito | entero 0–17 | *"me consultaron 9 veces"* |
-| 5 | `Delay_from_due_date` | Días de retraso | entero -5–55 | *"pago 40 días tarde"* |
+| 1 | `Credit_Utilization_Ratio` | % del cupo usado | numérico 0-100 | *"uso el 35% de mi cupo"* |
+| 2 | `Outstanding_Debt` | Deuda total en USD | numérico >=0 | *"debo 2.500 dólares"* |
+| 3 | `Interest_Rate` | Tasa de interés anual | numérico 0-100 | *"me cobran una tasa del 28%"* |
+| 4 | `Num_Credit_Inquiries` | Consultas al crédito | entero 0–50 | *"me consultaron 9 veces"* |
+| 5 | `Delay_from_due_date` | Días de retraso | entero -30-365 | *"pago 40 días tarde"* |
 | 6 | `Credit_Mix` | Mezcla de créditos | categórica: `Bad`, `Standard`, `Good` | *"mi mezcla es mala"* |
 | 7 | `Payment_of_Min_Amount` | Paga solo el mínimo | categórica: `No`, `Yes`, `NM` | *"siempre pago el mínimo"* |
-| 8 | `Credit_History_Age` | Antigüedad en meses | numérico 1–404 | *"llevo 150 meses de historial"* |
-| 9 | `Num_of_Delayed_Payment` | Pagos atrasados | entero -3–28 | *"he tenido 18 pagos atrasados"* |
-| 10 | `Monthly_Inhand_Salary` | Ingreso mensual neto | numérico 303–10739 | *"gano 3.800 dólares al mes netos"* |
+| 8 | `Credit_History_Age` | Antigüedad en meses | numérico 0–1200 | *"llevo 150 meses de historial"* |
+| 9 | `Num_of_Delayed_Payment` | Pagos atrasados | entero 0–100 | *"he tenido 18 pagos atrasados"* |
+| 10 | `Monthly_Inhand_Salary` | Ingreso mensual neto | numérico >= 0 | *"gano 3.800 dólares al mes netos"* |
 
 **Reglas de conversión:**
 
 - `Credit_Mix`: *mala* → `Bad`, *estándar* → `Standard`, *buena* → `Good`.
 - `Payment_of_Min_Amount`: *"siempre/pago el mínimo"* → `Yes`; *"pago más del mínimo"* → `No`.
 - Si la solicitud no menciona el mínimo, el agente marca el campo como
-  faltante aunque lo haya inferido: en caso de confliclo **gana el dato explícito**.
+  faltante aunque lo haya inferido: en caso de conflicto **gana el dato explícito**.
 
 ### Ejemplo de solicitud completa
 
@@ -135,9 +134,9 @@ El JSON tal cual lo devuelve `POST /predict`:
   "risk_level": "high",
   "score": 0.7723,
   "top_factors": [
-    { "feature": "Outstanding_Debt", "value": 2500, "weight_pct": 39.17 },
-    { "feature": "Credit_Mix", "value": "Bad", "weight_pct": 25.16 },
-    { "feature": "Interest_Rate", "value": 28, "weight_pct": 14.28 }
+    { "feature": "Outstanding_Debt", "value": 2500, "weight_pct": 39.19 },
+    { "feature": "Credit_Mix", "value": "Bad", "weight_pct": 25.14 },
+    { "feature": "Interest_Rate", "value": 28, "weight_pct": 14.27 }
   ]
 }
 ```
@@ -160,7 +159,7 @@ del árbol de decisión:
 | *"No se pudo conectar a Ollama…"* | Ollama no está corriendo o el modelo no existe | Ver paso 1.1 del [Manual de Instalación](Manual_Instalacion.md) |
 | *"No se pudo conectar a la API…"* | La API FastAPI no está levantada | Arrancar `uvicorn api.main:app --port 8000` |
 | *"Error en la inferencia"* | Artefactos del modelo ausentes o corruptos | Regenerarlos desde el notebook (paso 4 del [Manual de Instalación](Manual_Instalacion.md)) |
-| *"HTTP 422"* | Valor fuera de rango o tipo incorrecto | Revisar los límites de la tabla 3 o probar en `/docs` |
+| *"HTTP 422"* | Valor fuera de rango o tipo incorrecto | Revisar los rangos permitidos en la tabla de la sección 3 (ej. porcentajes entre 0 y 100, valores no negativos) o probar en /docs |
 | Pantalla vacía / sin respuesta | Primera llamada lenta | Esperar: el LLM tarda 30–90 s por solicitud |
 
 > Los errores **nunca rompen la interfaz**: el cuadro de decisión se vuelve rojo

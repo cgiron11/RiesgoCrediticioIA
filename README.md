@@ -155,25 +155,25 @@ Modelo desplegado en `models/modelo_riesgo.joblib`, exportado por
 
 | Métrica (test) | Valor |
 |---|---|
-| Accuracy | **0.7101** |
+| Accuracy | **0.7100** |
 | F1 weighted | **0.7144** |
 
 Matriz de confusión (filas = real, columnas = predicho):
 
 | | Pred 0 | Pred 1 | Pred 2 |
 |---|---|---|---|
-| Real 0 (Good) | 2206 | 781 | 74 |
-| Real 1 (Standard) | 1503 | 6492 | 1081 |
-| Real 2 (Poor) | 452 | 940 | 3135 |
+| Real 0 (Good) | 2205 | 782 | 74 |
+| Real 1 (Standard) | 1502 | 6491 | 1083 |
+| Real 2 (Poor) | 455 | 936 | 3136 |
 
 Top 3 variables por `feature_importances_` — esto es exactamente lo que la API
 devuelve en `top_factors`:
 
 | Variable | Peso (`weight_pct`) |
 |---|---|
-| `Outstanding_Debt` | 39.17 % |
-| `Credit_Mix` | 25.16 % |
-| `Interest_Rate` | 14.28 % |
+| `Outstanding_Debt` | 39.19 % |
+| `Credit_Mix` | 25.14 % |
+| `Interest_Rate` | 14.27 % |
 
 ---
 
