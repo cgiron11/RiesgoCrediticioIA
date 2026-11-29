@@ -183,7 +183,7 @@ devuelve en `top_factors`:
    ```bash
    git clone https://github.com/cgiron11/RiesgoCrediticioIA.git
    cd RiesgoCrediticioIA
-   cp .env.example .env
+   cp .env.example .env #si esta en la cmd tradicional utilice "copy"
 
 ### Local
 
